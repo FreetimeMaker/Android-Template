@@ -1,0 +1,15 @@
+{
+    "name": "android-template",
+    "version": "0.0.0",
+    "type": "module",
+    "allowScripts": {
+        "lefthook": true
+    },
+    "devDependencies": {
+        "lefthook": "^2.3.2",
+        "markdown-link-check": "^3.15.0",
+        "markdownlint-cli2": "^0.24.2",
+        "prettier": "^3.10.2",
+        "prettier-android": "^2.0.0"
+    }
+}

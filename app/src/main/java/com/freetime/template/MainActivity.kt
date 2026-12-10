@@ -58,11 +58,12 @@ class MainActivity : ComponentActivity() {
 private fun TemplateApp() {
     val context = LocalContext.current
     var selectedTab by remember { mutableIntStateOf(0) }
-    val warning = rememberFreetimeWarnState(
-        context = context,
-        appName = "Template",
-        versionCode = 1L,
-    )
+    val warning =
+        rememberFreetimeWarnState(
+            context = context,
+            appName = "Template",
+            versionCode = 1L,
+        )
 
     AppTheme(
         themeMode = ThemeMode.AUTO_TIME,
@@ -74,14 +75,15 @@ private fun TemplateApp() {
             modifier = Modifier.fillMaxSize(),
             source = {
                 Box(
-                    Modifier
-                        .fillMaxSize()
+                    Modifier.fillMaxSize()
                         .background(
                             Brush.verticalGradient(
                                 listOf(
                                     MaterialTheme.colorScheme.background,
-                                    MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f),
-                                    MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.25f),
+                                    MaterialTheme.colorScheme.primaryContainer
+                                        .copy(alpha = 0.35f),
+                                    MaterialTheme.colorScheme.tertiaryContainer
+                                        .copy(alpha = 0.25f),
                                 ),
                             ),
                         ),
@@ -92,40 +94,64 @@ private fun TemplateApp() {
                 modifier = Modifier.fillMaxSize(),
                 containerColor = Color.Transparent,
                 bottomBar = {
-                    val items = listOf(
-                        FloatingBottomNavigationItem(
-                            label = "Home",
-                            icon = { Icon(Icons.Default.Home, contentDescription = "Home") },
-                        ),
-                        FloatingBottomNavigationItem(
-                            label = "Settings",
-                            icon = { Icon(Icons.Default.Settings, contentDescription = "Settings") },
-                        ),
-                        FloatingBottomNavigationItem(
-                            label = "Donate",
-                            icon = { Icon(Icons.Default.Add, contentDescription = "Donate") },
-                        ),
-                    )
+                    val items =
+                        listOf(
+                            FloatingBottomNavigationItem(
+                                label = "Home",
+                                icon = {
+                                    Icon(
+                                        Icons.Default.Home,
+                                        contentDescription = "Home",
+                                    )
+                                },
+                            ),
+                            FloatingBottomNavigationItem(
+                                label = "Settings",
+                                icon = {
+                                    Icon(
+                                        Icons.Default.Settings,
+                                        contentDescription = "Settings",
+                                    )
+                                },
+                            ),
+                            FloatingBottomNavigationItem(
+                                label = "Donate",
+                                icon = {
+                                    Icon(
+                                        Icons.Default.Add,
+                                        contentDescription = "Donate",
+                                    )
+                                },
+                            ),
+                        )
 
                     FloatingBottomNavigationBar(
                         items = items,
-                        selectedItemIndex = when (selectedTab) {
-                            0 -> 0
-                            1 -> 1
-                            3 -> 2
-                            else -> 0
-                        },
-                        onItemSelected = { index ->
-                            selectedTab = when (index) {
+                        selectedItemIndex =
+                            when (selectedTab) {
                                 0 -> 0
                                 1 -> 1
-                                else -> 3
-                            }
+                                3 -> 2
+                                else -> 0
+                            },
+                        onItemSelected = { index ->
+                            selectedTab =
+                                when (index) {
+                                    0 -> 0
+                                    1 -> 1
+                                    else -> 3
+                                }
                         },
-                        searchItem = FloatingBottomNavigationItem(
-                            label = "Browser",
-                            icon = { Icon(Icons.Default.Search, contentDescription = "Browser") },
-                        ),
+                        searchItem =
+                            FloatingBottomNavigationItem(
+                                label = "Browser",
+                                icon = {
+                                    Icon(
+                                        Icons.Default.Search,
+                                        contentDescription = "Browser",
+                                    )
+                                },
+                            ),
                         searchSelected = selectedTab == 2,
                         onSearchSelected = { selectedTab = 2 },
                     )
@@ -155,13 +181,17 @@ private fun TemplateApp() {
 @Composable
 private fun HomeScreen(modifier: Modifier = Modifier) {
     Column(
-        modifier = modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(24.dp),
+        modifier =
+            modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text("Freetime Core Template", style = MaterialTheme.typography.headlineMedium)
+        Text(
+            "Freetime Core Template",
+            style = MaterialTheme.typography.headlineMedium,
+        )
         Text(
             text = "SDK: ${FreetimeCore.SDK_VERSION}",
             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -171,9 +201,16 @@ private fun HomeScreen(modifier: Modifier = Modifier) {
                 Modifier.padding(18.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Text("Material 3 Expressive", style = MaterialTheme.typography.titleMedium)
-                Text("Normal content uses Material 3 Expressive and Material You.")
-                Text("Liquid Glass is reserved for the floating bottom navigation.")
+                Text(
+                    "Material 3 Expressive",
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                Text(
+                    "Normal content uses Material 3 Expressive and Material You.",
+                )
+                Text(
+                    "Liquid Glass is reserved for the floating bottom navigation.",
+                )
             }
         }
     }
@@ -182,9 +219,7 @@ private fun HomeScreen(modifier: Modifier = Modifier) {
 @Composable
 private fun SettingsScreen(modifier: Modifier = Modifier) {
     Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(24.dp),
+        modifier = modifier.fillMaxSize().padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Text("Settings", style = MaterialTheme.typography.headlineMedium)
@@ -197,14 +232,14 @@ private fun SettingsScreen(modifier: Modifier = Modifier) {
 private fun BrowserScreen(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(24.dp),
+        modifier = modifier.fillMaxSize().padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Text("Browser", style = MaterialTheme.typography.headlineMedium)
         Button(
-            onClick = { FreetimeBrowser.openExternal(context, "https://free-time.me") },
+            onClick = {
+                FreetimeBrowser.openExternal(context, "https://free-time.me")
+            },
         ) {
             Text("Open website")
         }
@@ -215,12 +250,13 @@ private fun BrowserScreen(modifier: Modifier = Modifier) {
 private fun DonationScreen(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     FreetimeDonationScreen(
-        targets = listOf(
-            DonationTarget.Link(
-                label = "OpenCollective",
-                url = "https://opencollective.com/freetimemaker",
+        targets =
+            listOf(
+                DonationTarget.Link(
+                    label = "OpenCollective",
+                    url = "https://opencollective.com/freetimemaker",
+                ),
             ),
-        ),
         onLinkClick = { FreetimeBrowser.openExternal(context, it.url) },
         modifier = modifier.fillMaxSize(),
     )
